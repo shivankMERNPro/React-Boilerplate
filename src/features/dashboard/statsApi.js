@@ -1,4 +1,4 @@
-import httpClient from "../../../core/http/httpClient";
+import httpClient from "../../core/http/httpClient";
 
 export const fetchPosts = async () => {
   const res = await httpClient.get(

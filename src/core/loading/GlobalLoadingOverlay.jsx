@@ -1,7 +1,7 @@
 import React from "react";
 import { useSelector } from "react-redux";
 
-import Loader from "../../components/commonComponents/Loader";
+import Loader from "../../components/common/Loader";
 import { selectIsGlobalLoading } from "./loadingSlice";
 
 const GlobalLoadingOverlay = () => {

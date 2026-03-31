@@ -1,5 +1,5 @@
 import React from "react";
-import Loader from "../../components/commonComponents/Loader";
+import Loader from "../../components/common/Loader";
 
 const LoaderPage = () => {
   return <Loader />;

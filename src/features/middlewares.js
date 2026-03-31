@@ -1,5 +1,5 @@
-import { authApiMiddleware } from "./apiSlices/authApis";
-import { dashboardApiMiddleware } from "./apiSlices/dashboardApis";
+import { authApiMiddleware } from "./api/authApis";
+import { dashboardApiMiddleware } from "./api/dashboardApis";
 
 const middlewares = (getDefaultMiddleware) =>
   getDefaultMiddleware({

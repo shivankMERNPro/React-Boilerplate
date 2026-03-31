@@ -3,7 +3,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 import ParentRoute from "./routes";
-import ErrorBoundary from "./components/errorComponents/ErrorBoundary";
+import ErrorBoundary from "./components/error/ErrorBoundary";
 import GlobalLoadingOverlay from "./core/loading/GlobalLoadingOverlay";
 import MuiAppThemeProvider from "./app/providers/MuiThemeProvider";
 import ReactQueryProvider from "./app/providers/ReactQueryProvider";

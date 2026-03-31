@@ -2,11 +2,11 @@ import { combineReducers } from "@reduxjs/toolkit";
 import persistors from "./persistors";
 import loadingReducer from "../core/loading/loadingSlice";
 
-import { authApiReducer, authApiReducerPath } from "./apiSlices/authApis";
+import { authApiReducer, authApiReducerPath } from "./api/authApis";
 import {
   dashboardApiReducer,
   dashboardApiReducerPath,
-} from "./apiSlices/dashboardApis";
+} from "./api/dashboardApis";
 
 // ----------------------------------------------------
 //  Combine all reducers into one root reducer

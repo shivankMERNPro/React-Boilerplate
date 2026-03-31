@@ -11,7 +11,7 @@ import {
 import {
   useLoginMutation,
   useLogoutMutation,
-} from "../../features/apiSlices/authApis";
+} from "../../features/api/authApis";
 
 export default function useAuth() {
   const dispatch = useDispatch();

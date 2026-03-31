@@ -1,5 +1,5 @@
 import React from "react";
-import NotFound from "../../components/errorComponents/NotFound";
+import NotFound from "../../components/error/NotFound";
 
 const NoteFound = () => {
   return <NotFound />;

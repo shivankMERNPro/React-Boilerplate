@@ -13,7 +13,7 @@ import themeReducer from "./slices/themeSlice";
 const userPersistConfig = {
   key: "user",
   storage,
-  whitelist: ["profile", "preferences"], // persist only profile and preferences
+  whitelist: ["profile", "preferences", "isLoggedIn", "roles"], // persist auth state across refresh
 };
 
 //---------------------------------------------------
