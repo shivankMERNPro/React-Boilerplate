@@ -1,0 +1,14 @@
+{
+  "errors": {
+    "network": "Network error. Check your connection and try again.",
+    "unauthorized": "Unauthorized. Please log in again.",
+    "server": "Something went wrong on our side. Please try again later.",
+    "generic": "Something went wrong. Please try again.",
+    "apiError": "Request failed. Please try again."
+  },
+  "auth": {
+    "login": "Login",
+    "loginFailed": "Login failed. Please try again."
+  }
+}
+
