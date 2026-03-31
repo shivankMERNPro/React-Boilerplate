@@ -2,15 +2,23 @@
  * Simple API Logger Utility
  * ----------------------------------------
  * ✅ Logs requests, responses, and errors clearly in development mode
- * 🚫 Automatically silenced in production
+ * 🚫 Automatically silenced in production (except error tracking)
  * 🧩 Used inside baseQueryWithInterceptor and other utilities
  */
 
 import env from "../consts/env";
+import { errorTracker } from "./errorTracker";
 
 export const apiLogger = (type, data, color = "#00bcd4") => {
+  // Always track errors
+  if (type === "API Error") {
+    errorTracker.logAPIError(data?.url || "Unknown API", data);
+  } else if (type === "Unexpected Error") {
+    errorTracker.captureException(data);
+  }
+
   //---------------------------------------
-  // Only log in development mode
+  // Only log to console in development mode
   //---------------------------------------
   if (env.mode !== "development") return;
 

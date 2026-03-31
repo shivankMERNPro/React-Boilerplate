@@ -2,11 +2,12 @@ import React from "react";
 import { ErrorBoundary as ReactErrorBoundary } from "react-error-boundary";
 import reloadWindow from "../../utils/reloadWindow";
 import ErrorFallback from "./ErrorFallback";
+import { errorTracker } from "../../utils/errorTracker";
 
 /**
  * Functional ErrorBoundary
  * - Catches errors in child components
- * - Logs errors to console
+ * - Logs errors using centralized errorTracker
  * - Shows fallback UI
  * - Allows reset using reloadWindow
  */
@@ -16,7 +17,7 @@ const ErrorBoundary = ({ children }) => {
       FallbackComponent={ErrorFallback}
       onReset={reloadWindow}
       onError={(error, info) => {
-        console.error("ErrorBoundary caught:", error, info);
+        errorTracker.logUIError(error, info);
       }}
     >
       {children}

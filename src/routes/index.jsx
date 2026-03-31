@@ -14,18 +14,27 @@ import NotFoundPage from "../pages/errors/NotFoundPage";
 export default function ParentRoute() {
   const allRoutes = [...publicRoutes, ...privateRoutes, ...protectedRoutes];
 
+  // A simple fallback for Suspense during route lazy loading
+  const SuspenseFallback = () => (
+    <div className="flex h-screen items-center justify-center">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent"></div>
+    </div>
+  );
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<MainLayout />}>
-          {allRoutes.map(({ path, element }, i) => (
-            <Route key={i} path={path} element={element} />
-          ))}
+      <Suspense fallback={<SuspenseFallback />}>
+        <Routes>
+          <Route element={<MainLayout />}>
+            {allRoutes.map(({ path, element }, i) => (
+              <Route key={i} path={path} element={element} />
+            ))}
 
-          {/* Fallback for unknown paths */}
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+            {/* Fallback for unknown paths */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

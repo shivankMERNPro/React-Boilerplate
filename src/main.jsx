@@ -8,6 +8,10 @@ import { store, persistor } from "./features/store";
 import App from "./App";
 import "./index.css";
 import "./i18n/index";
+import { setupAuthSync } from "./features/auth/setupAuthSync";
+
+// Initialize multi-tab auth sync
+setupAuthSync(store);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

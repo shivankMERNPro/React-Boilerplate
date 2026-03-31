@@ -1,33 +1,56 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Typography } from "@mui/material";
 
 import Loader from "../../components/common/Loader";
-import EmptyState from "../../shared/ui/EmptyState";
-import DashboardComponent from "../../components/dashboard/DashboardComponent";
-import { fetchPosts, fetchBitcoinPrice } from "../../features/dashboard/api/statsApi";
+import PageContainer from "../../components/common/PageContainer";
+import DashboardHeader from "../../components/dashboard/DashboardHeader";
+import StatsCards from "../../components/dashboard/StatsCards";
+import PriceChart from "../../components/dashboard/PriceChart";
+import PostsTable from "../../components/dashboard/PostsTable";
+import { fetchPosts, fetchBitcoinPrice } from "../../features/dashboard/statsApi";
 
 const DashboardContainer = () => {
   const {
     data: posts,
     isLoading: postsLoading,
-    isError: postsError,
   } = useQuery({ queryKey: ["posts"], queryFn: fetchPosts });
 
   const {
     data: btc,
     isLoading: btcLoading,
-    isError: btcError,
   } = useQuery({ queryKey: ["btcPrice"], queryFn: fetchBitcoinPrice });
 
   if (postsLoading || btcLoading) {
     return <Loader message="Loading dashboard..." />;
   }
 
-  if (postsError || btcError || !posts || !btc) {
-    return <EmptyState message="Unable to load dashboard data." />;
-  }
+  return (
+    <PageContainer>
+      {/* First col: Heading */}
+      <DashboardHeader />
 
-  return <DashboardComponent posts={posts} btc={btc} />;
+      {/* Second col: All cards */}
+      <StatsCards posts={posts} btc={btc} />
+
+      {/* Third section: Chart and Posts Feed */}
+      <div className="flex flex-col lg:flex-row gap-8 items-start mb-8">
+        <div className="w-full lg:w-3/5 p-6 rounded-3xl bg-theme-surface border border-theme shadow-lg backdrop-blur-xl h-full">
+          <Typography variant="h6" color="text.primary" className="font-semibold mb-6">
+            Bitcoin Price by Currency
+          </Typography>
+          <PriceChart btc={btc} />
+        </div>
+
+        <div className="w-full lg:w-2/5 p-6 rounded-3xl bg-theme-surface border border-theme shadow-lg backdrop-blur-xl h-full">
+          <Typography variant="h6" color="text.primary" className="font-semibold mb-6">
+            Recent Activity
+          </Typography>
+          <PostsTable posts={posts} />
+        </div>
+      </div>
+    </PageContainer>
+  );
 };
 
 export default DashboardContainer;
