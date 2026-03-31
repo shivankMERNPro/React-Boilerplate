@@ -220,13 +220,13 @@ This project follows a **Feature-based architecture** with clear layer boundarie
 ```
 ┌──────────────────────────────────────────────┐
 │                  UI Layer                    │
-│  (pages, features/*/components, shared/ui)  │
+│  (pages, features/*/components, shared/ui)   │
 ├──────────────────────────────────────────────┤
 │               State Layer                    │
 │    (Redux Toolkit slices, redux-persist)     │
 ├──────────────────────────────────────────────┤
 │               Server Cache Layer             │
-│  (TanStack Query hooks / RTK Query slices)  │
+│  (TanStack Query hooks / RTK Query slices)   │
 ├──────────────────────────────────────────────┤
 │               HTTP Layer                     │
 │    (core/http/httpClient, baseQuery.js)      │
