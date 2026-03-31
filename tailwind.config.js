@@ -5,10 +5,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "var(--color-primary)",
-        secondary: "var(--color-secondary)",
-        "app-bg": "var(--color-bg)",
-        "app-surface": "var(--color-surface)",
+        primary: "rgb(var(--color-primary-rgb))",
+        secondary: "rgb(var(--color-secondary-rgb))",
+        "app-bg": "rgb(var(--color-bg-rgb))",
+        "app-surface": "rgb(var(--color-surface-rgb))",
         "app-border": "var(--color-border)",
         "app-text-primary": "var(--color-text-primary)",
         "app-text-secondary": "var(--color-text-secondary)",

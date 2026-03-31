@@ -5,14 +5,26 @@ import { spacing } from "./spacing";
 import { shadows } from "./shadows";
 import { breakpoints } from "./breakpoints";
 
+// Helper to convert hex to RGB components
+const hexToRgb = (hex) => {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `${r} ${g} ${b}`;
+};
+
 // CSS Variables Bridge
 export const getThemeCssVariables = (mode) => {
   const palette = colors[mode];
   return {
     "--color-primary": palette.primary.main,
+    "--color-primary-rgb": hexToRgb(palette.primary.main),
     "--color-secondary": palette.secondary.main,
+    "--color-secondary-rgb": hexToRgb(palette.secondary.main),
     "--color-bg": palette.background.default,
+    "--color-bg-rgb": hexToRgb(palette.background.default),
     "--color-surface": palette.background.paper,
+    "--color-surface-rgb": hexToRgb(palette.background.paper),
     "--color-text-primary": palette.text.primary,
     "--color-text-secondary": palette.text.secondary,
     "--color-border": palette.border.main,
